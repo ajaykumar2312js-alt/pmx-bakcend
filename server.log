@@ -1,0 +1,85 @@
+Connected to MongoDB pmx database
+INFO:     127.0.0.1:60222 - "GET /api/v1/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60222 - "PATCH /api/v1/notifications/read-all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60222 - "GET /api/v1/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60224 - "GET /api/v1/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60224 - "PATCH /api/v1/notifications/6a3e6c356b348dac35626a59/read HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60224 - "GET /api/v1/issues?type=TASK HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60224 - "GET /api/v1/issues HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60230 - "GET /api/v1/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60230 - "GET /api/v1/projects/6a3cfafaffb6ef179b8c9f1a/sprints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60230 - "GET /api/v1/projects/6a3cfafaffb6ef179b8c9f1a/issues/tasks?sprintId= HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60230 - "POST /api/v1/tasks//comments HTTP/1.1" 404 Not Found
+ Closed MongoDB connection
+Connected to MongoDB pmx database
+INFO:     127.0.0.1:62666 - "GET /api/v1/stories/6a3cc0ed1829221a40915208/comments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62666 - "POST /api/v1/stories/6a3cc0ed1829221a40915208/comments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53584 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53584 - "POST /api/v1/stories/6a3cc0ed1829221a40915208/comments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53584 - "GET /api/v1/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62322 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55163 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55163 - "POST /api/v1/stories/6a3cc0ed1829221a40915208/comments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55163 - "GET /api/v1/notifications HTTP/1.1" 200 OK
+ INFO:     127.0.0.1:59378 - "GET /api/v1/notifications HTTP/1.1" 200 OK
+Closed MongoDB connection
+ Connected to MongoDB pmx database
+Closed MongoDB connection
+ Connected to MongoDB pmx database
+Closed MongoDB connection
+ Connected to MongoDB pmx database
+Closed MongoDB connection
+ Connected to MongoDB pmx database
+Closed MongoDB connection
+ Connected to MongoDB pmx database
+Closed MongoDB connection
+ Connected to MongoDB pmx database
+Closed MongoDB connection
+Connected to MongoDB pmx database
+INFO:     127.0.0.1:57852 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+ INFO:     127.0.0.1:63577 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63577 - "PATCH /api/v1/tasks/6a3cc0ee1829221a40915209 HTTP/1.1" 200 OK
+Closed MongoDB connection
+Connected to MongoDB pmx database
+INFO:     127.0.0.1:63578 - "GET /api/v1/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63578 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63578 - "POST /api/v1/stories/6a3cc0ed1829221a40915208/comments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63578 - "GET /api/v1/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49597 - "GET /api/v1/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "OPTIONS /api/v1/projects?page=1&limit=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59105 - "OPTIONS /api/v1/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58405 - "OPTIONS /api/v1/projects?page=1&limit=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61319 - "OPTIONS /api/v1/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58405 - "GET /api/v1/projects?page=1&limit=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59105 - "GET /api/v1/projects?page=1&limit=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59105 - "OPTIONS /api/v1/projects/6a3cf3702f876bf347e7c583/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58405 - "OPTIONS /api/v1/projects/6a3cf3702f876bf347e7c583/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61319 - "GET /api/v1/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59105 - "GET /api/v1/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58405 - "GET /api/v1/projects/6a3cf3702f876bf347e7c583/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59105 - "GET /api/v1/projects/6a3cf3702f876bf347e7c583/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59105 - "OPTIONS /api/v1/projects/6a3cf3702f876bf347e7c583/backlog-items?limit=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "OPTIONS /api/v1/projects/6a3cf3702f876bf347e7c583/sprints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58405 - "OPTIONS /api/v1/projects/6a3cf3702f876bf347e7c583/sprints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61319 - "OPTIONS /api/v1/projects/6a3cf3702f876bf347e7c583/backlog-items?limit=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "GET /api/v1/projects/6a3cf3702f876bf347e7c583/backlog-items?limit=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61319 - "GET /api/v1/projects/6a3cf3702f876bf347e7c583/sprints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58405 - "GET /api/v1/projects/6a3cf3702f876bf347e7c583/backlog-items?limit=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "GET /api/v1/projects/6a3cf3702f876bf347e7c583/sprints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "OPTIONS /api/v1/projects/6a3cfafaffb6ef179b8c9f1a/backlog-items?limit=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58405 - "OPTIONS /api/v1/projects/6a3cfafaffb6ef179b8c9f1a/sprints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "GET /api/v1/projects/6a3cfafaffb6ef179b8c9f1a/sprints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58405 - "GET /api/v1/projects/6a3cfafaffb6ef179b8c9f1a/backlog-items?limit=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58405 - "OPTIONS /api/v1/projects/6a3cfafaffb6ef179b8c9f1a/epics?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "OPTIONS /api/v1/users?limit=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58405 - "OPTIONS /api/v1/projects/6a3cfafaffb6ef179b8c9f1a/stories?limit=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "OPTIONS /api/v1/projects/6a3cfafaffb6ef179b8c9f1a/tasks?limit=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58405 - "GET /api/v1/projects/6a3cfafaffb6ef179b8c9f1a/stories?limit=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "GET /api/v1/projects/6a3cfafaffb6ef179b8c9f1a/tasks?limit=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "OPTIONS /api/v1/projects/6a3cfafaffb6ef179b8c9f1a/stories?limit=15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "GET /api/v1/projects/6a3cfafaffb6ef179b8c9f1a/epics?limit=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "GET /api/v1/users?limit=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "GET /api/v1/projects/6a3cf3702f876bf347e7c583/stories?limit=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "GET /api/v1/projects/6a3cf3702f876bf347e7c583/tasks?limit=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "GET /api/v1/projects/6a3cf3702f876bf347e7c583/sprints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "GET /api/v1/projects/6a3cf3702f876bf347e7c583/backlog-items?limit=50 HTTP/1.1" 200 OK

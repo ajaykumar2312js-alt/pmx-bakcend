@@ -1,0 +1,78 @@
+INFO:     Will watch for changes in these directories: ['D:\\projects\\PMX\\Backend']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [17636] using WatchFiles
+INFO:     Started server process [12456]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'show_issues.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [12456]
+INFO:     Started server process [19416]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'reset_notifs.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [19416]
+INFO:     Started server process [5144]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'app\services\comment_service.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5144]
+INFO:     Started server process [23892]
+INFO:     Waiting for application startup.
+WARNING:  WatchFiles detected changes in 'app\services\issue_service.py', 'app\routes\comment_routes.py'. Reloading...
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [23892]
+WARNING:  WatchFiles detected changes in 'app\routes\issue_routes.py'. Reloading...
+INFO:     Started server process [15692]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [15692]
+INFO:     Started server process [21372]
+INFO:     Waiting for application startup.
+WARNING:  WatchFiles detected changes in 'app\routes\issue_routes.py'. Reloading...
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [21372]
+WARNING:  WatchFiles detected changes in 'app\routes\issue_routes.py'. Reloading...
+INFO:     Started server process [8076]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [8076]
+INFO:     Started server process [9736]
+INFO:     Waiting for application startup.
+WARNING:  WatchFiles detected changes in 'app\routes\issue_routes.py'. Reloading...
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [9736]
+INFO:     Started server process [28496]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'get_task_id.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [28496]
+INFO:     Started server process [26844]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
