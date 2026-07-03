@@ -19,3 +19,11 @@ def close_mongo_connection():
 
 def get_database():
     return db_config.db
+
+def validate_priority_field(payload: dict):
+    if not payload:
+        return
+    priority = payload.get("priority")
+    if priority is not None:
+        if priority not in {"LOW", "MEDIUM", "HIGH"}:
+            raise ValueError(f"Invalid priority: '{priority}'. Allowed values: LOW, MEDIUM, HIGH")

@@ -1,6 +1,6 @@
 from bson import ObjectId
 from datetime import datetime, timezone
-from app.database import get_database
+from app.database import get_database, validate_priority_field
 from app.services.audit_log_service import create_audit_log
 
 TERMINAL_STATUSES = {"Done", "Closed"}
@@ -15,6 +15,7 @@ def format_sprint(doc):
     return doc
 
 async def create_sprint(project_id: str, payload: dict):
+    validate_priority_field(payload)
     db = get_database()
     sprint_doc = payload.copy()
     sprint_doc["projectId"] = ObjectId(project_id)
@@ -39,6 +40,7 @@ async def get_sprints(project_id: str):
     return [format_sprint(s) for s in sprints]
 
 async def update_sprint(sprint_id: str, payload: dict):
+    validate_priority_field(payload)
     db = get_database()
     update_data = {k: v for k, v in payload.items() if v is not None}
     if update_data.get("assigneeId"):
@@ -133,6 +135,7 @@ async def complete_sprint(sprint_id: str, action: str, next_sprint_id: str = Non
         {"_id": ObjectId(sprint_id)},
         {"$set": {"status": "COMPLETED", "completedAt": now, "updatedAt": now}},
     )
+    create_audit_log("UPDATE", "Sprint", sprint_id, {"status": "COMPLETED"})
 
     updated = await db.sprints.find_one({"_id": ObjectId(sprint_id)})
     return {

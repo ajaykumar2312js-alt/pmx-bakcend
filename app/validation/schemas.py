@@ -46,7 +46,7 @@ class SprintPayload(BaseModel):
     endDate: Optional[str] = None
     status: Optional[str] = None
     assigneeId: Optional[str] = None
-    priority: Optional[str] = None
+    priority: Optional[Literal["LOW", "MEDIUM", "HIGH"]] = None
     teamCapacity: Optional[int] = None
 
 class SprintResponse(SprintPayload):
@@ -59,8 +59,7 @@ class SprintResponse(SprintPayload):
 class CreateBacklogItemPayload(BaseModel):
     title: str
     description: Optional[str] = None
-    priority: str
-    businessValue: Optional[int] = None
+    priority: Literal["LOW", "MEDIUM", "HIGH"]
     status: str
     type: Optional[str] = None
     sprintId: Optional[str] = None
@@ -69,9 +68,11 @@ class CreateBacklogItemPayload(BaseModel):
 class UpdateBacklogItemPayload(BaseModel):
     title: Optional[str] = None
     description: Optional[str] = None
-    priority: Optional[str] = None
-    businessValue: Optional[int] = None
+    priority: Optional[Literal["LOW", "MEDIUM", "HIGH"]] = None
     status: Optional[str] = None
+    type: Optional[str] = None
+    sprintId: Optional[str] = None
+    assigneeId: Optional[str] = None
 
 class BacklogItemResponse(CreateBacklogItemPayload):
     id: str
@@ -112,7 +113,7 @@ class StoryPayload(BaseModel):
     iWant: Optional[str] = None
     soThat: Optional[str] = None
     acceptanceCriteria: Optional[List[ACEntry]] = None
-    priority: Optional[str] = None
+    priority: Optional[Literal["LOW", "MEDIUM", "HIGH"]] = None
     assigneeId: Optional[str] = None
     status: Optional[str] = None
     storyPoints: Optional[int] = None
@@ -135,7 +136,7 @@ class TaskPayload(BaseModel):
     actualHours: Optional[float] = None
     dueDate: Optional[str] = None
     status: Optional[str] = None
-    priority: Optional[str] = None
+    priority: Optional[Literal["LOW", "MEDIUM", "HIGH"]] = None
 
 class TaskResponse(TaskPayload):
     id: str
@@ -151,7 +152,24 @@ class BugPayload(BaseModel):
     expectedResult: Optional[str] = None
     actualResult: Optional[str] = None
     severity: Optional[str] = None
-    priority: Optional[str] = None
+    priority: Optional[Literal["LOW", "MEDIUM", "HIGH"]] = None
+    environment: Optional[str] = None
+    browserOs: Optional[str] = None
+    parentId: Optional[str] = None
+    parentType: Optional[Literal['EPIC', 'STORY', 'TASK']] = None
+    assigneeId: Optional[str] = None
+    sprintId: Optional[str] = None
+    epicId: Optional[str] = None
+    status: Optional[str] = None
+
+class UpdateBugPayload(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+    stepsToReproduce: Optional[str] = None
+    expectedResult: Optional[str] = None
+    actualResult: Optional[str] = None
+    severity: Optional[str] = None
+    priority: Optional[Literal["LOW", "MEDIUM", "HIGH"]] = None
     environment: Optional[str] = None
     browserOs: Optional[str] = None
     parentId: Optional[str] = None

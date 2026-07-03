@@ -1,18 +1,29 @@
 from bson import ObjectId
 from datetime import datetime, timezone
-from app.database import get_database
+from app.database import get_database, validate_priority_field
 
-def format_backlog_item(doc):
+def format_backlog_item(doc, users_by_id: dict = None):
     if not doc:
         return None
     doc["id"] = str(doc.pop("_id"))
     doc["projectId"] = str(doc["projectId"])
     if doc.get("sprintId"): doc["sprintId"] = str(doc["sprintId"])
-    if doc.get("assigneeId"): doc["assigneeId"] = str(doc["assigneeId"])
     if doc.get("refinedItemId"): doc["refinedItemId"] = str(doc["refinedItemId"])
+    if doc.get("assigneeId"):
+        assignee_oid = doc["assigneeId"]
+        doc["assigneeId"] = str(assignee_oid)
+        if users_by_id and str(assignee_oid) in users_by_id:
+            u = users_by_id[str(assignee_oid)]
+            doc["assignee"] = {
+                "id": str(assignee_oid),
+                "firstName": u.get("firstName", ""),
+                "lastName": u.get("lastName", ""),
+                "avatarUrl": u.get("avatarUrl"),
+            }
     return doc
 
 async def create_backlog_item(project_id: str, payload: dict):
+    validate_priority_field(payload)
     db = get_database()
     item_doc = payload.copy()
     item_doc["projectId"] = ObjectId(project_id)
@@ -39,7 +50,14 @@ async def get_backlog_items(project_id: str):
     db = get_database()
     cursor = db.backlog_items.find({"projectId": ObjectId(project_id), "isDeleted": False}).sort("rank", 1)
     items = await cursor.to_list(length=200)
-    return [format_backlog_item(item) for item in items]
+
+    assignee_ids = list({item["assigneeId"] for item in items if item.get("assigneeId")})
+    users_by_id = {}
+    if assignee_ids:
+        user_docs = await db.users.find({"_id": {"$in": assignee_ids}}).to_list(length=len(assignee_ids))
+        users_by_id = {str(u["_id"]): u for u in user_docs}
+
+    return [format_backlog_item(item, users_by_id) for item in items]
 
 async def refine_backlog_item(item_id: str, payload: dict):
     # This would create an issue of payload['type'] and update the backlog item status
@@ -72,6 +90,7 @@ async def refine_backlog_item(item_id: str, payload: dict):
     return {"message": "Item refined successfully", "newId": str(result.inserted_id)}
 
 async def update_backlog_item(item_id: str, payload: dict):
+    validate_priority_field(payload)
     db = get_database()
     update_data = payload.copy()
     update_data["updatedAt"] = datetime.now(timezone.utc)
@@ -84,7 +103,12 @@ async def update_backlog_item(item_id: str, payload: dict):
         raise Exception("Backlog item not found")
         
     updated = await db.backlog_items.find_one({"_id": ObjectId(item_id)})
-    return format_backlog_item(updated)
+    users_by_id = {}
+    if updated and updated.get("assigneeId"):
+        user_doc = await db.users.find_one({"_id": updated["assigneeId"]})
+        if user_doc:
+            users_by_id[str(updated["assigneeId"])] = user_doc
+    return format_backlog_item(updated, users_by_id)
 
 async def bulk_update_backlog_items(project_id: str, payload: dict):
     db = get_database()

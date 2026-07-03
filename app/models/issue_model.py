@@ -30,7 +30,7 @@ SCHEMA_COMMON = {
     "title":      "str       — short summary",
     "description":"str|None  — rich text / markdown",
     "status":     "str       — label from projects.workflowStatuses[].label",
-    "priority":   "str|None  — LOW | MEDIUM | HIGH | CRITICAL (omitted on SUBTASK)",
+    "priority":   "str|None  — LOW | MEDIUM | HIGH (omitted on SUBTASK)",
     "assigneeId": "ObjectId|None — ref: users._id",
     "storyPoints":"int|None  — effort estimate (omitted on SUBTASK)",
 

@@ -22,7 +22,7 @@ SCHEMA = {
     "teamCapacity": "int|None  — total story points the team can deliver",
     "velocity":     "float|None — auto-calculated when sprint is closed",
     "assigneeId":   "ObjectId|None — Scrum Master / sprint lead (ref: users._id)",
-    "priority":     "str|None  — LOW | MEDIUM | HIGH | CRITICAL",
+    "priority":     "str|None  — LOW | MEDIUM | HIGH",
 
     # --- SoT §11 required base fields ---
     "createdAt":  "datetime  — UTC, set on insert",

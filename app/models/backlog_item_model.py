@@ -22,8 +22,7 @@ SCHEMA = {
     "title":       "str       — short description of the backlog item",
     "description": "str|None  — optional detail",
     "type":        "str|None  — hint: EPIC | STORY | TASK | BUG (set during refinement)",
-    "priority":    "str       — LOW | MEDIUM | HIGH | CRITICAL",
-    "businessValue":"int|None — 1–100; used to prioritise backlog ordering",
+    "priority":    "str       — LOW | MEDIUM | HIGH",
     "status":      "str       — New | Ready | Closed",
 
     # Ordering

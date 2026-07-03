@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Query, Body, Request
 from typing import Optional, Dict, Any
 from app.validation.schemas import (
-    StoryPayload, TaskPayload, BugPayload, SubtaskPayload
+    StoryPayload, TaskPayload, BugPayload, UpdateBugPayload, SubtaskPayload
 )
 from app.services import issue_service
 from app.utils.response import success_response, error_response
@@ -201,7 +201,7 @@ async def get_bug(bug_id: str):
 
 
 @router.patch("/bugs/{bug_id}")
-async def update_bug(bug_id: str, payload: BugPayload, request: Request):
+async def update_bug(bug_id: str, payload: UpdateBugPayload, request: Request):
     try:
         data = await issue_service.update_issue(
             bug_id, payload.model_dump(exclude_unset=True), actor_id=_extract_user_id(request)

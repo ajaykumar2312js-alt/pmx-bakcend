@@ -1,6 +1,6 @@
 from bson import ObjectId
 from datetime import datetime, timezone
-from app.database import get_database
+from app.database import get_database, validate_priority_field
 from app.services.audit_log_service import create_audit_log
 
 # Hard-coded Kanban statuses — the only valid values for STORY / TASK / BUG.
@@ -39,6 +39,7 @@ def format_issue(doc):
 
 
 async def create_issue(project_id, issue_type: str, payload: dict):
+    validate_priority_field(payload)
     db = get_database()
     doc = payload.copy()
     if project_id:
@@ -178,6 +179,7 @@ _ISSUE_TYPE_TO_ROUTE = {"STORY": "stories", "TASK": "tasks", "BUG": "bugs", "EPI
 
 
 async def update_issue(issue_id: str, payload: dict, actor_id: str | None = None):
+    validate_priority_field(payload)
     db = get_database()
     update_data = {k: v for k, v in payload.items() if v is not None}
 
@@ -293,6 +295,7 @@ async def transition_bug(bug_id: str, action: str, reason: str = None):
 
 
 async def bulk_update_issues(project_id: str, payload: dict):
+    validate_priority_field(payload)
     db = get_database()
     issue_ids = [ObjectId(uid) for uid in payload.get("itemIds", [])]
     update_data = {}
